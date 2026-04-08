@@ -1,0 +1,49 @@
+﻿@model List<SmartShop.Models.CartItem>
+
+<h2>Your Cart</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    decimal total = 0;
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                total += item.Price * item.Quantity;
+
+                <tr>
+                    <td>
+                        <img src="@item.ImageUrl" width="60" />
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>₹ @item.Price</td>
+                    <td>@item.Quantity</td>
+                    <td>₹ @(item.Price* item.Quantity)</td>
+                </tr>
+            }
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="4"><b>Total</b></td>
+                <td><b>₹ @total</b></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="/Order/Checkout" class="btn btn-success">Checkout</a>
+}

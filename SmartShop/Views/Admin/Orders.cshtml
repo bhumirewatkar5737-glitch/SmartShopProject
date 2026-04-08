@@ -1,0 +1,22 @@
+﻿@model List<SmartShop.Models.Order>
+
+<h2>All Orders</h2>
+
+<table border="1">
+	<tr>
+		<th>ID</th>
+		<th>Name</th>
+		<th>Email</th>
+		<th>Date</th>
+	</tr>
+
+	@foreach (var o in Model)
+	{
+		<tr>
+			<td>@o.Id</td>
+			<td>@o.CustomerName</td>
+			<td>@o.CustomerEmail</td>
+			<td>@o.OrderDate</td>
+		</tr>
+	}
+</table>

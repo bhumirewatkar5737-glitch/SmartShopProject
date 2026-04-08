@@ -1,0 +1,15 @@
+﻿@model SmartShop.Models.User
+
+<h2>Register</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+<form method="post">
+    <input asp-for="FullName" placeholder="Full Name" /><br>
+    <input asp-for="Email" placeholder="Email" /><br>
+    <input asp-for="Password" type="password" placeholder="Password" /><br>
+    <button type="submit">Register</button>
+</form>

@@ -1,0 +1,22 @@
+﻿@model SmartShop.Models.Order
+
+<h2>Checkout</h2>
+
+<form method="post" action="/Cart/Checkout">
+
+    <label>Full Name</label>
+    <input type="text" name="FullName" class="form-control" required />
+
+    <label>Email</label>
+    <input type="email" name="Email" class="form-control" required />
+
+    <label>Mobile</label>
+    <input type="text" name="Mobile" class="form-control" required />
+
+    <label>Address</label>
+    <textarea name="Address" class="form-control" required></textarea>
+
+    <br />
+    <button type="submit" class="btn btn-success">Place Order</button>
+
+</form>
